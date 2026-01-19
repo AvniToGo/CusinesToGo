@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuisine Selector</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 20px;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #4a148c;
+      text-shadow: 2px 2px #fbc02d;
+    }
+    .menu {
+      text-align: center;
+      margin: 20px 0;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+ color: white;
+      background: linear-gradient(135deg, #ff6f61, #ffcc00);
+      transition: transform 0.2s, background 0.3s;
+    }
+    button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #ffcc00, #ff6f61);
+    }
+    #cuisineMenu {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .details {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #ffffffcc;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .details h3 {
+      color: #d84315;
+    }
+    .details p {
+      font-size: 15px;
+      margin: 8px 0;
+    }
+    img {
+      max-width: 300px;
+      margin-top: 15px;
+border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <h1>🍴 Explore Indian Cuisines 🍴</h1>
+  <div class="menu">
+    <button onclick="showCuisines('Ladakh')">Ladakh 🏔️</button>
+    <button onclick="showCuisines('Karnataka')">Karnataka 🌿</button>
+  </div>
+
+  <div id="cuisineMenu"></div>
+  <div id="details" class="details"></div>
+
+  <script>
+    const cuisines = {
+      "Ladakh": {
+        "Thukpa": {
+          definition: "A hearty noodle soup popular in Ladakh and Tibet.",
+          ingredients: "Wheat noodles, meat/veg, garlic, ginger, leafy greens",
+          benefits: "Provides warmth, protein, hydration",
+          image: "https://www.awesomecuisine.com/wp-content/uploads/2025/02/Thukpa.jpg"
+        },
+        "Skyu": {
+          definition: "A traditional Ladakhi stew made with hand-rolled dough balls.",
+          ingredients: "Dough balls, root vegetables, beans, meat (optional)",
+          benefits: "Energy, vitamins, comfort food",
+image: "https://www.awesomecuisine.com/wp-content/uploads/2025/02/Skyu.jpg"
+        },
+        "Butter Tea": {
+          definition: "Salty Tibetan-style tea made with yak butter.",
+          ingredients: "Tea leaves, yak butter, salt, water",
+          benefits: "Warmth, calories, electrolyte balance",
+          image: "https://www.awesomecuisine.com/wp-content/uploads/2025/02/Butter-tea.jpg"
+        },
+        "Khambir": {
+          definition: "Thick, crusty Ladakhi bread often eaten with butter tea.",
+          ingredients: "Whole wheat flour, yeast, water",
+          benefits: "Fiber, carbs, filling bread",
+          image: "https://lifeontheplanetladakh.com/wp-content/uploads/2025/04/IMG_8519-1250x600.jpeg"
+        }
+      },
+      "Karnataka": {
+        "Bisi Bele Bath": {
+          definition: "Spicy rice and lentil dish flavored with tamarind and spices.",
+          ingredients: "Rice, toor dal, tamarind, curry leaves, spices, ghee",
+          benefits: "Balanced nutrition, aids digestion, boosts metabolism",
+          image: "https://www.subbuskitchen.com/wp-content/uploads/2020/07/Bisi-Bele-Bath_web1.jpg"
+        },
+        "Ragi Mudde": {
+definition: "Dense balls made from finger millet flour, a rural staple.",
+          ingredients: "Ragi flour, water, ghee",
+          benefits: "Calcium, iron, diabetes-friendly, keeps you full",
+          image:"https://hebbarskitchen.com/wp-content/uploads/2024/02/Ragi-Mudde-Recipe-Ragi-Balls-Finger-Millet-Balls-Ragi-Sangati-1-683x1024.jpeg.webp"
+        },
+        "Mysore Pak": {
+          definition: "Rich ghee-based sweet made with gram flour and sugar.",
+          ingredients: "Gram flour, sugar, ghee",
+          benefits: "Energy, healthy fats, festive sweet",
+          image: "https://www.awesomecuisine.com/recipes/67/mysore-pak/"
+        },
+        "Neer Dosa": {
+          definition: "Thin, soft rice crepe from coastal Karnataka.",
+          ingredients: "Rice batter, water, salt",
+          benefits: "Light, gluten-free, easy digestion",
+          image: "https://www.indianveggiedelight.com/wp-content/uploads/2023/07/neer-dosa.jpg"
+        }
+      }
+    };
+
+    function showCuisines(region) {
+const menu = document.getElementById("cuisineMenu");
+      menu.innerHTML = `<h2 style="color:#00695c;">${region} Cuisines</h2>`;
+      for (let cuisine in cuisines[region]) {
+        menu.innerHTML += `<button onclick="showDetails('${region}','${cuisine}')">${cuisine}</button>`;
+      }
+      document.getElementById("details").innerHTML = "";
+    }
+
+    function showDetails(region, cuisine) {
+      const info = cuisines[region][cuisine];
+      document.getElementById("details").innerHTML =
+        `<h3>${cuisine}</h3>
+         <p><strong>Definition:</strong> ${info.definition}</p>
+         <p><strong>Ingredients:</strong> ${info.ingredients}</p>
+         <p><strong>Benefits:</strong> ${info.benefits}</p>
+         <img src="${info.image}" alt="${cuisine} image">`;
+    }
+  </script>
+</body>
+</html>
